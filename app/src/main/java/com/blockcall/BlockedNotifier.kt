@@ -52,7 +52,10 @@ object BlockedNotifier {
         val notification = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_blocked)
             .setContentTitle(context.resources.getQuantityString(R.plurals.notification_title, unseen.size, unseen.size))
-            .setContentText(context.getString(R.string.notification_text, who, time))
+            .setContentText(
+                Sim.describe(context, last)?.let { sim -> context.getString(R.string.notification_text_sim, who, time, sim) }
+                    ?: context.getString(R.string.notification_text, who, time),
+            )
             .setNumber(unseen.size)
             .setContentIntent(open)
             .setAutoCancel(true)

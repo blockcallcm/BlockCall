@@ -147,6 +147,9 @@
         <item quantity="other">%d llamadas bloqueadas</item>
     </plurals>
     <string name="notification_text">Última: %1$s · %2$s</string>
+    <string name="notification_text_sim">Última: %1$s · %2$s · %3$s</string>
+    <string name="sim_tag">SIM %d</string>
+    <string name="sim_tag_label">SIM %1$d · %2$s</string>
 
     <!-- Asistente de primer inicio -->
     <string name="ob_step">Paso %1$d de %2$d</string>

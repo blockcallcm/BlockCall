@@ -56,11 +56,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blockcall.AllowedNumber
 import com.blockcall.BlockedCall
 import com.blockcall.R
+import com.blockcall.Sim
 import com.blockcall.Store
 import java.util.Calendar
 
@@ -197,6 +199,16 @@ private fun BlockedRow(store: Store, call: BlockedCall, allowed: List<AllowedNum
                         maxLines = 1,
                     )
                 }
+            }
+            // Por cuál SIM entró (teléfonos con dos SIM), en su propia línea para no cortarse.
+            Sim.describe(context, call)?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         if (!hidden && !isAllowed) {

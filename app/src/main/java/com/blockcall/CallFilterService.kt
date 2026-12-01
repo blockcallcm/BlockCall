@@ -50,7 +50,7 @@ class CallFilterService : CallScreeningService() {
         if (block) {
             try {
                 val store = Store.get(this)
-                store.addToLog(numberOf(details) ?: Store.HIDDEN, silenced = silence)
+                store.addToLog(numberOf(details) ?: Store.HIDDEN, silenced = silence, sim = Sim.of(this, details.accountHandle))
                 BlockedNotifier.show(this, store)
             } catch (e: Exception) {
                 Log.w(TAG, "No se pudo registrar la llamada bloqueada", e)

@@ -1,0 +1,1 @@
+• New: on dual-SIM phones, the blocked-calls history and the notification show which SIM each call came in on (SIM 1 or SIM 2).

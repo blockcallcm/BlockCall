@@ -12,7 +12,14 @@ import java.util.Calendar
 
 data class AllowedNumber(val number: String, val name: String)
 
-data class BlockedCall(val number: String, val time: Long, val silenced: Boolean = false)
+/** [sim] y [simLabel]: por cuál SIM entró (teléfonos con dos SIM); null si no se sabe. */
+data class BlockedCall(
+    val number: String,
+    val time: Long,
+    val silenced: Boolean = false,
+    val sim: Int? = null,
+    val simLabel: String? = null,
+)
 
 data class Settings(
     val enabled: Boolean = false,
@@ -243,16 +250,31 @@ class Store private constructor(context: Context) {
         val arr = JSONArray(prefs.getString(KEY_LOG, "[]"))
         List(arr.length()) {
             val o = arr.getJSONObject(it)
-            BlockedCall(o.getString("n"), o.getLong("t"), o.optBoolean("s"))
+            BlockedCall(
+                number = o.getString("n"),
+                time = o.getLong("t"),
+                silenced = o.optBoolean("s"),
+                sim = o.optInt("sim").takeIf { s -> s > 0 },
+                simLabel = o.optString("c").takeIf { c -> c.isNotEmpty() },
+            )
         }
     } catch (_: JSONException) {
         emptyList()
     }
 
-    fun addToLog(number: String, silenced: Boolean = false) {
-        val list = (listOf(BlockedCall(number, System.currentTimeMillis(), silenced)) + readLog()).take(MAX_LOG)
+    fun addToLog(number: String, silenced: Boolean = false, sim: Sim.Info? = null) {
+        val call = BlockedCall(number, System.currentTimeMillis(), silenced, sim?.slot, sim?.label)
+        val list = (listOf(call) + readLog()).take(MAX_LOG)
         val arr = JSONArray()
-        list.forEach { arr.put(JSONObject().put("n", it.number).put("t", it.time).apply { if (it.silenced) put("s", true) }) }
+        list.forEach {
+            arr.put(
+                JSONObject().put("n", it.number).put("t", it.time).apply {
+                    if (it.silenced) put("s", true)
+                    it.sim?.let { s -> put("sim", s) }
+                    it.simLabel?.let { c -> put("c", c) }
+                },
+            )
+        }
         edit(sync = true) { putString(KEY_LOG, arr.toString()) }
     }
 

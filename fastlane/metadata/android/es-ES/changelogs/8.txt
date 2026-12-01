@@ -1,0 +1,1 @@
+• Nuevo: en teléfonos con dos SIM, el historial de bloqueadas y el aviso muestran por cuál SIM entró cada llamada (SIM 1 o SIM 2).

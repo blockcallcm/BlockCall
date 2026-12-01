@@ -4,7 +4,7 @@
 |---|---|
 | Nombre | BlockCall |
 | Paquete | `io.github.blockcallcm.blockcall` |
-| Versión | 1.5 (versionCode 7) |
+| Versión | 1.6 (versionCode 8) |
 | Categoría | Comunicación / Communication (o Herramientas / Tools) |
 | Precio | Gratis |
 | Licencia | GPL-3.0 (código abierto) |
