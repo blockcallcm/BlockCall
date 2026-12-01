@@ -17,7 +17,7 @@ BlockCall rechaza en silencio las llamadas entrantes de números que no conoces:
 <li>Silenciar en vez de rechazar: las llamadas bloqueadas entran sin sonar y puedes contestarlas si estás mirando el celular.</li>
 <li>Pausa temporal: ¿esperas una llamada? Deja pasar a todos 30 min, 1 h, 2 h o hasta la hora que elijas; después la protección vuelve sola. Un aviso con cuenta atrás te lo recuerda.</li>
 <li>Botón en los ajustes rápidos para pausar sin abrir la app.</li>
-<li>Historial de llamadas bloqueadas con un botón para permitir el número. En teléfonos con dos SIM, indica por cuál entró cada llamada.</li>
+<li>Historial de llamadas bloqueadas con un botón para permitir el número. En teléfonos con dos SIM puede indicar por cuál entró cada llamada (opcional).</li>
 <li>Un único aviso silencioso con las llamadas bloqueadas.</li>
 <li>Asistente que explica cada permiso de Android paso a paso.</li>
 <li>Material You, modo claro y oscuro.</li>
@@ -36,6 +36,7 @@ BlockCall rechaza en silencio las llamadas entrantes de números que no conoces:
 <li><b>App de identificación de llamadas y spam</b>: necesaria para rechazar llamadas. No reemplaza tu app de Teléfono. Solo una app puede tener este permiso a la vez.</li>
 <li><b>Contactos</b>: para saber si quien llama es un contacto.</li>
 <li><b>Notificaciones</b> (opcional): para el aviso silencioso.</li>
+<li><b>Teléfono</b> (opcional, solo con dos SIM): si activas «Mostrar la SIM», para saber qué SIM está sonando cuando se bloquea una llamada.</li>
 </ul>
 
 BlockCall solo filtra llamadas telefónicas normales. No bloquea SMS ni llamadas de WhatsApp u otras apps. Requiere Android 10 o superior. Disponible en español e inglés.

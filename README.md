@@ -22,7 +22,8 @@ Android app (10+) that silently rejects incoming calls from numbers that aren't 
 - **Block international calls**: rejects unknown callers without your country code (detected from the SIM), even outside the schedule.
 - **Silence instead of reject**: blocked calls come in without ringing, so you can still answer.
 - **Temporary pause**: let everyone through for 30 min, 1 h, 2 h or until a time you choose; then protection turns back on by itself. Countdown notification and a Quick Settings button.
-- History of blocked calls (with the SIM it came in on, on dual-SIM phones), a single silent notification, light/dark theme.
+- History of blocked calls, a single silent notification, light/dark theme.
+- **Show the SIM** (optional, dual-SIM phones): shows which SIM each blocked call came in on. Asks for the *Phone* permission, used only to know which SIM is ringing.
 - First-run assistant that explains each Android permission prompt.
 
 ## How it works

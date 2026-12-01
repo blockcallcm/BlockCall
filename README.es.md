@@ -22,7 +22,8 @@ App Android (10+) que rechaza en silencio las llamadas entrantes de números que
 - **Bloquear internacionales**: rechaza a los desconocidos sin el indicativo de tu país (se detecta de la SIM), también fuera del horario.
 - **Silenciar en vez de rechazar**: las bloqueadas entran sin sonar y aún puedes contestar.
 - **Pausa temporal**: deja pasar a todos 30 min, 1 h, 2 h o hasta la hora que elijas; luego la protección vuelve sola. Aviso con cuenta atrás y botón en los ajustes rápidos.
-- Historial de bloqueadas (con la SIM por la que entró, en teléfonos con dos SIM), un único aviso silencioso, tema claro/oscuro.
+- Historial de bloqueadas, un único aviso silencioso, tema claro/oscuro.
+- **Mostrar la SIM** (opcional, teléfonos con dos SIM): indica por cuál SIM entró cada llamada bloqueada. Pide el permiso *Teléfono*, que solo se usa para saber qué SIM está sonando.
 - Asistente al primer inicio que explica cada aviso de permisos de Android.
 
 ## Cómo funciona

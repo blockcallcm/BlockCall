@@ -38,6 +38,7 @@ data class Settings(
     val pausedUntil: Long = 0,
     val pausedAt: Long = 0,
     val pauseMinutes: Int = 0,
+    val showSim: Boolean = false,
 ) {
     /** Pausa temporal en curso: entran todas las llamadas hasta [pausedUntil]. */
     fun isPaused(now: Long = System.currentTimeMillis()) = enabled && pausedUntil > now
@@ -102,6 +103,7 @@ class Store private constructor(context: Context) {
         pausedUntil = prefs.getLong(KEY_PAUSED_UNTIL, 0),
         pausedAt = prefs.getLong(KEY_PAUSED_AT, 0),
         pauseMinutes = prefs.getInt(KEY_PAUSE_MINUTES, 0),
+        showSim = prefs.getBoolean(KEY_SHOW_SIM, false),
     )
 
     // Encender o apagar la protección cancela cualquier pausa pendiente.
@@ -141,6 +143,7 @@ class Store private constructor(context: Context) {
     fun setNotify(value: Boolean) = edit { putBoolean(KEY_NOTIFY, value) }
     fun setSilence(value: Boolean) = edit { putBoolean(KEY_SILENCE, value) }
     fun setBlockForeign(value: Boolean) = edit { putBoolean(KEY_FOREIGN, value) }
+    fun setShowSim(value: Boolean) = edit { putBoolean(KEY_SHOW_SIM, value) }
 
     // Al apagarlo se olvidan los números guardados: no conservar más datos de los necesarios.
     fun setAllowRecent(value: Boolean) = edit {
@@ -305,6 +308,7 @@ class Store private constructor(context: Context) {
         private const val KEY_PAUSED_UNTIL = "paused_until"
         private const val KEY_PAUSED_AT = "paused_at"
         private const val KEY_PAUSE_MINUTES = "pause_minutes"
+        private const val KEY_SHOW_SIM = "show_sim"
 
         /** Duraciones de la pausa temporal, en minutos. */
         val PAUSE_OPTIONS = listOf(30, 60, 120)

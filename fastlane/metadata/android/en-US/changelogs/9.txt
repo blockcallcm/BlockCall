@@ -1,0 +1,2 @@
+• New "Show the SIM" setting (dual-SIM phones): the blocked-calls history and the notification show which SIM each call came in on, with the name you gave that SIM (e.g. "SIM 2 · Personal").
+• It's optional and asks for the "Phone" permission, used only to know which SIM is ringing. Fixes 1.6, which couldn't show it.

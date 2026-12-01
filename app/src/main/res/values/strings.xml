@@ -147,6 +147,8 @@
     </plurals>
     <string name="notification_text">Last: %1$s · %2$s</string>
     <string name="notification_text_sim">Last: %1$s · %2$s · %3$s</string>
+    <string name="sim_title">Show the SIM</string>
+    <string name="sim_body">Shows whether each blocked call came in on SIM 1 or SIM 2. Asks for the "Phone" permission, used only to know which SIM is ringing</string>
     <string name="sim_tag">SIM %d</string>
     <string name="sim_tag_label">SIM %1$d · %2$s</string>
 

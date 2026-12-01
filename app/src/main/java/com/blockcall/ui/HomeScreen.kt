@@ -51,6 +51,7 @@ import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SimCard
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -110,6 +111,7 @@ import com.blockcall.ALLOW_NONE
 import com.blockcall.CountryCode
 import com.blockcall.R
 import com.blockcall.Setup
+import com.blockcall.Sim
 import com.blockcall.Store
 import com.blockcall.THEME_DARK
 import com.blockcall.THEME_LIGHT
@@ -188,6 +190,12 @@ fun HomeScreen(store: Store, setup: Setup, onSetupChanged: () -> Unit, modifier:
     val pauseLeftMs = remember(settings, tick) { settings.pausedUntil - System.currentTimeMillis() }
     val today = remember(log, tick) { log.count { DateUtils.isToday(it.time) } }
     val week = remember(log, tick) { log.count { System.currentTimeMillis() - it.time < 7 * DateUtils.DAY_IN_MILLIS } }
+
+    val dualSim = remember { Sim.isDualSim(context) }
+    val simPermission = remember(settings, tick) { Sim.hasPermission(context) }
+    val simLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) store.setShowSim(true)
+    }
 
     val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) store.setNotify(true)
@@ -368,6 +376,24 @@ fun HomeScreen(store: Store, setup: Setup, onSetupChanged: () -> Unit, modifier:
                     }
                 },
             )
+            // Solo en teléfonos con dos SIM. El permiso «Teléfono» se pide al activarlo, no antes.
+            if (dualSim) {
+                RowDivider()
+                SettingRow(
+                    icon = Icons.Rounded.SimCard,
+                    accent = Blue,
+                    title = stringResource(R.string.sim_title),
+                    body = stringResource(R.string.sim_body),
+                    checked = settings.showSim && simPermission,
+                    onCheckedChange = { on ->
+                        if (on && !simPermission) {
+                            simLauncher.launch(Manifest.permission.READ_PHONE_STATE)
+                        } else {
+                            store.setShowSim(on)
+                        }
+                    },
+                )
+            }
             // Solo Android 13+ permite pedir que se agregue.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 RowDivider()

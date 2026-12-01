@@ -25,6 +25,16 @@ class CallFilterService : CallScreeningService() {
         }
         val block = reason == BLOCK
         val silence = block && try { Store.get(this).settings.value.silence } catch (e: Exception) { false }
+        // Antes de responder: una vez rechazada, la llamada deja de sonar y ya no se sabe en qué SIM.
+        val sim = if (block) {
+            try {
+                if (Store.get(this).settings.value.showSim) Sim.ringing(this) else null
+            } catch (e: Exception) {
+                null
+            }
+        } else {
+            null
+        }
 
         val response = CallResponse.Builder()
         if (silence) {
@@ -50,7 +60,7 @@ class CallFilterService : CallScreeningService() {
         if (block) {
             try {
                 val store = Store.get(this)
-                store.addToLog(numberOf(details) ?: Store.HIDDEN, silenced = silence, sim = Sim.of(this, details.accountHandle))
+                store.addToLog(numberOf(details) ?: Store.HIDDEN, silenced = silence, sim = sim)
                 BlockedNotifier.show(this, store)
             } catch (e: Exception) {
                 Log.w(TAG, "No se pudo registrar la llamada bloqueada", e)
@@ -64,7 +74,7 @@ class CallFilterService : CallScreeningService() {
             block -> "BLOQUEADA"
             else -> "PERMITIDA ($reason)"
         }
-        Log.i(TAG, "$verdict en $ms ms")
+        Log.i(TAG, "$verdict en $ms ms" + (sim?.let { " · SIM ${it.slot}" } ?: ""))
     }
 
     /** Devuelve [BLOCK] o el motivo por el que la llamada se deja pasar. */

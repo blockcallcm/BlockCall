@@ -148,6 +148,8 @@
     </plurals>
     <string name="notification_text">Última: %1$s · %2$s</string>
     <string name="notification_text_sim">Última: %1$s · %2$s · %3$s</string>
+    <string name="sim_title">Mostrar la SIM</string>
+    <string name="sim_body">Indica si cada llamada bloqueada entró por la SIM 1 o la 2. Pide el permiso «Teléfono», que solo se usa para saber qué SIM está sonando</string>
     <string name="sim_tag">SIM %d</string>
     <string name="sim_tag_label">SIM %1$d · %2$s</string>
 

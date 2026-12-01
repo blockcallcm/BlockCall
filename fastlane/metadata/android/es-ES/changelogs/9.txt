@@ -1,0 +1,2 @@
+• Nuevo ajuste «Mostrar la SIM» (teléfonos con dos SIM): el historial de bloqueadas y el aviso indican por cuál SIM entró cada llamada, con el nombre que le diste a esa SIM (p. ej. «SIM 2 · Personal»).
+• Es opcional y pide el permiso «Teléfono», que solo se usa para saber qué SIM está sonando. Corrige la 1.6, que no podía mostrarla.

@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.blockcallcm.blockcall"
         minSdk = 29
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.6"
+        versionCode = 9
+        versionName = "1.7"
         manifestPlaceholders["appLabel"] = "BlockCall"
         // Solo inglés (base) y español: descarta las traducciones de las librerías y aligera el APK.
         resourceConfigurations += listOf("en", "es")
